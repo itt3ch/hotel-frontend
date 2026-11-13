@@ -1,1 +1,75 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  /* Тепла нейтральна бренд-палітра готелю «Ковила» */
+  --color-ink-900: #211b16;
+  --color-ink-700: #3d342c;
+  --color-ink-500: #6b6058;
+  --color-ink-400: #8d8279;
+  --color-ink-300: #b5aca3;
+
+  --color-sand-50: #fbf8f3;
+  --color-sand-100: #f5efe5;
+  --color-sand-200: #ebe1d2;
+  --color-sand-300: #dccdb7;
+
+  --color-brand-50: #f7f0e7;
+  --color-brand-100: #ecdcc6;
+  --color-brand-300: #c9a47a;
+  --color-brand-500: #9c7448;
+  --color-brand-600: #7a5b3a;
+  --color-brand-700: #5f462d;
+  --color-brand-800: #45331f;
+
+  --color-sage-100: #e6ece3;
+  --color-sage-500: #6b8560;
+  --color-sage-700: #4a5f42;
+
+  --shadow-card: 0 1px 2px rgb(33 27 22 / 0.04), 0 8px 24px -12px rgb(33 27 22 / 0.18);
+  --shadow-pop: 0 20px 50px -20px rgb(33 27 22 / 0.35);
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-sand-50 font-sans text-ink-900;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-xl border border-sand-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-xs transition placeholder:text-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none disabled:bg-sand-100 disabled:text-ink-400;
+  }
+  .card {
+    @apply rounded-2xl border border-sand-200 bg-white shadow-card;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
