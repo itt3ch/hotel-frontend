@@ -57,3 +57,5 @@ export const nightsLabel = (n: number) => `${n} ${plural(n, ['ніч', 'ночі
 export const guestsLabel = (n: number) => `${n} ${plural(n, ['гість', 'гості', 'гостей'])}`
 export const bookingsLabel = (n: number) => `${n} ${plural(n, ['бронювання', 'бронювання', 'бронювань'])}`
 export const pointsLabel = (n: number) => `${formatNumber(n)} ${plural(n, ['бонус', 'бонуси', 'бонусів'])}`
+/** «до 1 гостя», «до 3 гостей» — після прийменника «до» завжди родовий відмінок. */
+export const upToGuestsLabel = (n: number) => `до ${n} ${n === 1 ? 'гостя' : 'гостей'}`

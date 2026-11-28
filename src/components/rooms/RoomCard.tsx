@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { Badge, Icon, SmartImage } from '@/components/ui'
 import { CATEGORY_STYLE } from '@/lib/dictionaries'
-import { formatPrice, guestsLabel } from '@/lib/format'
+import { formatPrice, upToGuestsLabel } from '@/lib/format'
 import type { Room } from '@/types'
 import { AmenityIcons } from './AmenityList'
 
@@ -37,7 +37,7 @@ export function RoomCard({ room, search = '' }: { room: Room; search?: string })
         </div>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-500">
           <span className="inline-flex items-center gap-1.5">
-            <Icon name="users" size={15} /> до {guestsLabel(room.capacity)}
+            <Icon name="users" size={15} /> {upToGuestsLabel(room.capacity)}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Icon name="area" size={15} /> {room.area} м²

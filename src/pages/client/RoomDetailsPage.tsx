@@ -5,7 +5,7 @@ import { RoomGallery } from '@/components/rooms/RoomGallery'
 import { Badge, ErrorState, Icon, PageSpinner } from '@/components/ui'
 import { useBookedDates, useRoom } from '@/hooks/useCatalog'
 import { CATEGORY_STYLE } from '@/lib/dictionaries'
-import { formatDateRange, guestsLabel } from '@/lib/format'
+import { formatDateRange, upToGuestsLabel } from '@/lib/format'
 import { todayISO } from '@/lib/dates'
 import { NotFoundPage } from '@/pages/StatusPages'
 import { ApiError } from '@/api'
@@ -31,7 +31,7 @@ export default function RoomDetailsPage() {
   const upcoming = booked.filter((b) => b.check_out > today).sort((a, b) => a.check_in.localeCompare(b.check_in))
 
   const facts = [
-    { icon: 'users', label: 'Місткість', value: `до ${guestsLabel(room.capacity)}` },
+    { icon: 'users', label: 'Місткість', value: upToGuestsLabel(room.capacity) },
     { icon: 'area', label: 'Площа', value: `${room.area} м²` },
     { icon: 'floor', label: 'Поверх', value: room.floor },
     { icon: 'key', label: 'Номер', value: `№ ${room.number}` },
