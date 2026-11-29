@@ -36,7 +36,7 @@ export function ProfileTab({ user }: { user: User }) {
 
   return (
     <Card className="max-w-2xl">
-      <Card.Header title="Особисті дані" subtitle={`Клієнт з ${formatDate(user.created_at, 'LLLL yyyy')}`} />
+      <Card.Header title="Особисті дані" subtitle={`Клієнт з ${formatDate(user.created_at, 'MMMM yyyy')}`} />
       <form onSubmit={onSubmit}>
         <Card.Body className="space-y-4">
           <TextField label="Email" value={user.email} disabled hint="Email використовується для входу і не змінюється" />
