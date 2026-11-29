@@ -13,27 +13,13 @@ const num = (v: string | null) => {
 export function useRoomFilters() {
   const [params, setParams] = useSearchParams()
 
-  const filters = useMemo<RoomFilters>(() => {
-    const sort = params.get('sort')
-    const amenities = (params.get('amenities') ?? '')
-      .split(',')
-      .map(Number)
-      .filter((n) => Number.isInteger(n) && n > 0)
-    return {
-      category_id: num(params.get('category_id')),
-      min_price: num(params.get('min_price')),
-      max_price: num(params.get('max_price')),
-      guests: num(params.get('guests')),
-      amenities: amenities.length ? amenities : undefined,
-      check_in: params.get('check_in') || undefined,
-      check_out: params.get('check_out') || undefined,
-      sort: sort && sort in ROOM_SORT ? (sort as RoomSort) : undefined,
-    }
-  }, [params])
+  const filters = useMemo<RoomFilters>(() => parseFilters(params), [params])
 
   const update = useCallback(
     (patch: Partial<RoomFilters>) => {
-      const next = { ...filters, ...patch }
+      // Читаємо актуальний query-рядок, а не значення із замикання: blur поля ціни й клік
+      // по іншому фільтру стаються в одному циклі подій, і друга зміна інакше затирала б першу.
+      const next = { ...parseFilters(new URLSearchParams(window.location.search)), ...patch }
       const out = new URLSearchParams()
       for (const [key, value] of Object.entries(next)) {
         if (value === undefined || value === null || value === '') continue
@@ -43,7 +29,7 @@ export function useRoomFilters() {
       }
       setParams(out, { replace: true })
     },
-    [filters, setParams],
+    [setParams],
   )
 
   const reset = useCallback(() => setParams(new URLSearchParams(), { replace: true }), [setParams])
@@ -52,6 +38,24 @@ export function useRoomFilters() {
   const activeCount = Object.entries(filters).filter(([k, v]) => k !== 'sort' && v !== undefined).length
 
   return { filters, update, reset, activeCount }
+}
+
+function parseFilters(params: URLSearchParams): RoomFilters {
+  const sort = params.get('sort')
+  const amenities = (params.get('amenities') ?? '')
+    .split(',')
+    .map(Number)
+    .filter((n) => Number.isInteger(n) && n > 0)
+  return {
+    category_id: num(params.get('category_id')),
+    min_price: num(params.get('min_price')),
+    max_price: num(params.get('max_price')),
+    guests: num(params.get('guests')),
+    amenities: amenities.length ? amenities : undefined,
+    check_in: params.get('check_in') || undefined,
+    check_out: params.get('check_out') || undefined,
+    sort: sort && sort in ROOM_SORT ? (sort as RoomSort) : undefined,
+  }
 }
 
 /** Будує посилання на каталог з параметрами пошуку. */
