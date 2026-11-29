@@ -128,6 +128,8 @@ export function CrudManager<T extends { id: number }, P, F>(config: CrudConfig<T
           if (!toDelete) return
           try {
             await remove.mutateAsync(toDelete.id)
+          } catch {
+            // помилку вже показано тостом в onError мутації
           } finally {
             setToDelete(null)
           }

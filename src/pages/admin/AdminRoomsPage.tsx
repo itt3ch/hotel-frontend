@@ -169,6 +169,8 @@ export default function AdminRoomsPage() {
           if (!toDelete) return
           try {
             await remove.mutateAsync(toDelete.id)
+          } catch {
+            // помилку вже показано тостом в onError мутації
           } finally {
             setToDelete(null)
           }
